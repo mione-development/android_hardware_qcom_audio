@@ -65,8 +65,10 @@ LOCAL_STATIC_LIBRARIES := \
     libaudiohw_legacy
 
 LOCAL_MODULE := audio.primary.msm8660
-LOCAL_MODULE_PATH := $(TARGET_OUT_SHARED_LIBRARIES)/hw
 LOCAL_MODULE_TAGS := optional
+LOCAL_MODULE_OWNER := qcom
+LOCAL_PROPRIETARY_MODULE := true
+LOCAL_MODULE_RELATIVE_PATH := hw
 
 LOCAL_CFLAGS += -fno-short-enums -Wno-type-limits -Wno-pointer-arith -Wno-sign-compare -Wno-reorder -Wno-format -Wno-conversion-null -Wno-strict-aliasing -Wno-return-type -Wno-missing-field-initializers
 
@@ -90,6 +92,8 @@ include $(CLEAR_VARS)
 LOCAL_MODULE       := audio_policy.conf
 LOCAL_MODULE_TAGS  := optional
 LOCAL_MODULE_CLASS := ETC
-LOCAL_MODULE_PATH  := $(TARGET_OUT_ETC)/
+LOCAL_MODULE_OWNER := qcom
+LOCAL_PROPRIETARY_MODULE := true
+LOCAL_MODULE_RELATIVE_PATH := etc
 LOCAL_SRC_FILES    := audio_policy.conf
 include $(BUILD_PREBUILT)
