@@ -3,28 +3,30 @@
 
 LOCAL_PATH := $(call my-dir)
 
+msm8660_cflags :=
+
 ifeq ($(BOARD_HAVE_BLUETOOTH),true)
-  common_cflags += -DWITH_A2DP
+  msm8660_cflags += -DWITH_A2DP
 endif
 
 ifeq ($(QCOM_FM_ENABLED),true)
-  common_cflags += -DQCOM_FM_ENABLED
+  msm8660_cflags += -DQCOM_FM_ENABLED
 endif
 
 ifeq ($(BOARD_USES_QCOM_HARDWARE),true)
-  common_cflags += -DQCOM_ACDB_ENABLED
+  msm8660_cflags += -DQCOM_ACDB_ENABLED
 endif
 
 ifeq ($(BOARD_HAVE_SAMSUNG_AUDIO),true)
-  common_cflags += -DSAMSUNG_AUDIO
+  msm8660_cflags += -DSAMSUNG_AUDIO
 endif
 
 ifeq ($(BOARD_HAVE_SONY_AUDIO),true)
-  common_cflags += -DSONY_AUDIO
+  msm8660_cflags += -DSONY_AUDIO
 endif
 
 ifeq ($(BOARD_HAVE_BACK_MIC_CAMCORDER),true)
-  common_cflags += -DBACK_MIC_CAMCORDER
+  msm8660_cflags += -DBACK_MIC_CAMCORDER
 endif
 
 include $(CLEAR_VARS)
@@ -38,6 +40,7 @@ LOCAL_SRC_FILES := \
 
 LOCAL_SHARED_LIBRARIES := \
     libcutils       \
+    liblog          \
     libutils        \
     libmedia        \
     libaudioalsa    \
@@ -83,17 +86,16 @@ LOCAL_C_INCLUDES += system/core/include
 LOCAL_C_INCLUDES += $(TARGET_OUT_INTERMEDIATES)/KERNEL_OBJ/usr/include
 LOCAL_ADDITIONAL_DEPENDENCIES := $(TARGET_OUT_INTERMEDIATES)/KERNEL_OBJ/usr
 
-LOCAL_CFLAGS += $(common_cflags) -Wno-error
+LOCAL_CFLAGS += $(msm8660_cflags) -Wno-error
 
 include $(BUILD_SHARED_LIBRARY)
 
-# Load audio_policy.conf to system/etc/
+# Load audio_policy.conf to vendor/etc/
 include $(CLEAR_VARS)
 LOCAL_MODULE       := audio_policy.conf
 LOCAL_MODULE_TAGS  := optional
 LOCAL_MODULE_CLASS := ETC
 LOCAL_MODULE_OWNER := qcom
 LOCAL_PROPRIETARY_MODULE := true
-LOCAL_MODULE_RELATIVE_PATH := etc
 LOCAL_SRC_FILES    := audio_policy.conf
 include $(BUILD_PREBUILT)
